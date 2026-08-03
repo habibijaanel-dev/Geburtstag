@@ -1,1 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Anel wird 18</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#0d0d0d;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.card{
+background:#171717;
+max-width:650px;
+width:100%;
+padding:40px;
+border-radius:20px;
+border:2px solid #c9a227;
+text-align:center;
+box-shadow:0 0 30px rgba(201,162,39,.3);
+animation:fade 1.2s;
+}
+
+h1{
+color:#c9a227;
+font-size:3rem;
+margin-bottom:10px;
+}
+
+h2{
+font-weight:normal;
+margin-bottom:30px;
+}
+
+.countdown{
+display:flex;
+justify-content:space-between;
+margin:35px 0;
+}
+
+.box{
+flex:1;
+margin:5px;
+padding:15px;
+background:#222;
+border-radius:12px;
+}
+
+.box span{
+display:block;
+font-size:2rem;
+font-weight:bold;
+color:#c9a227;
+}
+
+.info{
+margin:25px 0;
+font-size:18px;
+line-height:1.8;
+}
+
+.button{
+display:inline-block;
+margin-top:20px;
+padding:15px 30px;
+background:#c9a227;
+color:black;
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+transition:.3s;
+}
+
+.button:hover{
+transform:scale(1.05);
+}
+
+.footer{
+margin-top:40px;
+opacity:.8;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(25px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h1>ANEL WIRD 18</h1>
+
+<h2>Du bist herzlich eingeladen.</h2>
+
+<div class="countdown">
+
+<div class="box">
+<span id="days">0</span>
+Tage
+</div>
+
+<div class="box">
+<span id="hours">0</span>
+Stunden
+</div>
+
+<div class="box">
+<span id="minutes">0</span>
+Minuten
+</div>
+
+<div class="box">
+<span id="seconds">0</span>
+Sekunden
+</div>
+
+</div>
+
+<div class="info">
+
+📅 <b>Feier:</b><br>
+03. Oktober 2026
+<br><br>
+
+🕒 <b>Uhrzeit:</b><br>
+Wird noch bekannt gegeben.
+<br><br>
+
+📍 <b>Ort:</b><br>
+Arena Eventraum<br>
+Sihlbruggstrasse, Baar
+
+</div>
+
+<a class="button"
+href="https://maps.google.com/?q=Arena+Eventraum+Sihlbruggstrasse+Baar"
+target="_blank">
+Route öffnen
+</a>
+
+<div class="footer">
+
+Ich freue mich darauf, diesen besonderen Tag mit dir zu feiern.
+
+</div>
+
+</div>
+
+<script>
+
+const target=new Date("October 3, 2026 18:00:00").getTime();
+
+setInterval(function(){
+
+const now=new Date().getTime();
+
+const distance=target-now;
+
+document.getElementById("days").innerHTML=Math.floor(distance/(1000*60*60*24));
+
+document.getElementById("hours").innerHTML=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+
+document.getElementById("minutes").innerHTML=Math.floor((distance%(1000*60*60))/(1000*60));
+
+document.getElementById("seconds").innerHTML=Math.floor((distance%(1000*60))/1000);
+
+},1000);
+
+</script>
+
+</body>
+</html>
