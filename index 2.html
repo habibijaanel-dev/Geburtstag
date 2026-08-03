@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anel wird 18 — Geburtstagseinladung</title>
+<meta name="description" content="Einladung zu Anels 18. Geburtstag am 3. Oktober 2026 im Arena Eventraum, Baar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #120F28;
+    --bg-deep: #0B0920;
+    --panel: #1B1740;
+    --panel-line: rgba(203,163,92,0.25);
+    --gold: #CBA35C;
+    --gold-light: #E7CB90;
+    --rose: #D98BA5;
+    --text: #F4EFE4;
+    --text-muted: #ABA5CC;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: radial-gradient(circle at 50% -10%, #2E2464 0%, var(--bg) 42%, var(--bg-deep) 100%);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  .display{ font-family: 'Cormorant Garamond', serif; }
+
+  a{ color: var(--gold-light); }
+
+  /* ---------- sparkles ---------- */
+  #sparkles{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .spark{
+    position: absolute;
+    top: -5vh;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    opacity: 0.75;
+    animation: fall linear infinite;
+  }
+  .spark.confetti{
+    width: 6px;
+    height: 10px;
+    border-radius: 1px;
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) translateX(var(--drift, 0px)) rotate(var(--spin, 0deg)); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .spark{ animation: none; display:none; }
+    html{ scroll-behavior: auto; }
+  }
+
+  /* ---------- layout ---------- */
+  section{
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3.5rem 1.75rem;
+  }
+
+  .hero{
+    min-height: 92svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .halo-wrap{
+    position: relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 0.5rem 1rem 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .halo-wrap::before{
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(203,163,92,0.32) 0%, rgba(203,163,92,0) 70%);
+    z-index: -1;
+  }
+
+  .eighteen{
+    font-size: clamp(6rem, 24vw, 10rem);
+    line-height: 1.15;
+    padding: 0 0.1em;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--gold-light);
+    text-shadow: 0 0 40px rgba(231,203,144,0.55), 0 0 90px rgba(203,163,92,0.35);
+    letter-spacing: -0.01em;
+  }
+
+  .eyebrow{
+    font-size: 0.78rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin: 0 0 0.75rem;
+  }
+
+  .hero h1{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(2.1rem, 6vw, 3.2rem);
+    margin: 0.25rem 0 1rem;
+  }
+
+  .hero p.name-tag{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    margin: 0;
+    letter-spacing: 0.02em;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .divider{
+    width: 56px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.5rem auto;
+  }
+
+  .scroll-cue{
+    margin-top: 2.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.5rem;
+  }
+  .scroll-cue span{
+    width:1px; height:28px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{ 50%{ opacity: 0.2; } }
+
+  /* ---------- section heading ---------- */
+  .kicker{
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin: 0 0 0.6rem;
+  }
+  h2.title{
+    font-family: 'Cormorant Garamond', serif;
+    text-align: center;
+    font-weight: 500;
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    margin: 0 0 1.75rem;
+  }
+
+  /* ---------- countdown ---------- */
+  .countdown{
+    display: flex;
+    justify-content: center;
+    gap: clamp(0.6rem, 3vw, 1.5rem);
+    flex-wrap: wrap;
+  }
+  .cd-cell{
+    text-align: center;
+    min-width: 72px;
+  }
+  .cd-num{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 6vw, 3rem);
+    font-weight: 500;
+    color: var(--gold-light);
+    font-variant-numeric: tabular-nums;
+  }
+  .cd-label{
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+
+  /* ---------- details cards ---------- */
+  .details{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem;
+  }
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: 2px;
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+  }
+  .card .icon{
+    width: 30px;
+    height: 30px;
+    margin: 0 auto 1rem;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.3;
+  }
+  .card .label{
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.6rem;
+  }
+  .card .value{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    line-height: 1.4;
+  }
+  .card .sub{
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.35rem;
+  }
+
+  /* ---------- actions ---------- */
+  .actions{
+    display:flex;
+    gap: 1rem;
+    justify-content:center;
+    flex-wrap: wrap;
+    margin-top: 1.75rem;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .btn.primary{
+    background: var(--gold);
+    color: #1B1740;
+  }
+  .btn:hover{
+    background: var(--gold);
+    color: #1B1740;
+  }
+
+  /* ---------- rsvp ---------- */
+  .rsvp{
+    text-align:center;
+  }
+  .rsvp p{
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 46ch;
+    margin: 0 auto 1.5rem;
+  }
+  .rsvp .name{
+    color: var(--gold-light);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  footer{
+    text-align:center;
+    padding: 2rem 1.5rem 2.5rem;
+    position: relative;
+    z-index: 2;
+  }
+  footer .sign{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.6rem;
+    color: var(--gold-light);
+  }
+  footer .small{
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-top: 0.6rem;
+  }
+</style>
+</head>
+<body>
+
+<div id="sparkles" aria-hidden="true"></div>
+
+<section class="hero">
+  <p class="eyebrow">✦ Save the date ✦</p>
+  <div class="halo-wrap">
+    <div class="eighteen">18</div>
+  </div>
+  <p class="name-tag">Anel</p>
+  <div class="divider"></div>
+  <div class="scroll-cue"><span></span>Details</div>
+</section>
+
+<section id="details">
+  <p class="kicker">Wann &amp; Wo</p>
+  <h2 class="title">Die Feier im Überblick</h2>
+
+  <div class="details">
+    <div class="card">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"></rect><path d="M3 9h18M8 3v4M16 3v4"></path></svg>
+      <div class="label">Datum</div>
+      <div class="value">Samstag<br>3. Oktober 2026</div>
+    </div>
+    <div class="card">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg>
+      <div class="label">Beginn</div>
+      <div class="value">ab 17:00 Uhr</div>
+      <div class="sub">Einlass &amp; Ankommen</div>
+    </div>
+    <div class="card">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 12 2a7 7 0 0 1 7 7.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.3"></circle></svg>
+      <div class="label">Ort</div>
+      <div class="value">Arena Eventraum</div>
+      <div class="sub">Schillbrugg, Baar</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="btn primary" id="calendarBtn" href="#">In den Kalender</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Arena%20Eventraum%20Schillbrugg%20Baar" target="_blank" rel="noopener">Route öffnen</a>
+  </div>
+</section>
+
+<section id="countdown">
+  <p class="kicker">Bald ist es soweit</p>
+  <h2 class="title">Countdown zur Feier</h2>
+  <div class="countdown">
+    <div class="cd-cell"><div class="cd-num" id="cd-days">–</div><div class="cd-label">Tage</div></div>
+    <div class="cd-cell"><div class="cd-num" id="cd-hours">–</div><div class="cd-label">Stunden</div></div>
+    <div class="cd-cell"><div class="cd-num" id="cd-mins">–</div><div class="cd-label">Minuten</div></div>
+    <div class="cd-cell"><div class="cd-num" id="cd-secs">–</div><div class="cd-label">Sekunden</div></div>
+  </div>
+</section>
+
+<section class="rsvp">
+  <p class="kicker">Rückmeldung</p>
+  <h2 class="title">Bist du dabei?</h2>
+  <p>Melde dich einfach kurz bei mir, wenn du dabei bist!</p>
+</section>
+
+<footer>
+  <p class="sign">Anel <span style="color:var(--gold);">✦</span> 18</p>
+  <p class="small">3 OKTOBER 2026 &nbsp;·&nbsp; ARENA EVENTRAUM, BAAR</p>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+
+    // sparkles + confetti
+    var sparkleContainer = document.getElementById('sparkles');
+    var colors = ['#CBA35C', '#E7CB90', '#D98BA5', '#F4EFE4'];
+    var sparkCount = window.innerWidth < 640 ? 30 : 50;
+    for (var i = 0; i < sparkCount; i++){
+      var spark = document.createElement('div');
+      var isConfetti = Math.random() < 0.45;
+      spark.className = 'spark' + (isConfetti ? ' confetti' : '');
+      spark.style.left = (Math.random() * 100) + 'vw';
+      spark.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+      spark.style.setProperty('--spin', (Math.random() * 360) + 'deg');
+      spark.style.background = colors[Math.floor(Math.random() * colors.length)];
+      var duration = 8 + Math.random() * 10;
+      spark.style.animationDuration = duration + 's';
+      spark.style.animationDelay = (Math.random() * duration) + 's';
+      spark.style.opacity = (0.3 + Math.random() * 0.5).toFixed(2);
+      sparkleContainer.appendChild(spark);
+    }
+
+    // countdown — party starts 3 Oct 2026, 17:00 (Europe/Zurich = CEST, UTC+2)
+    var cdDays = document.getElementById('cd-days');
+    var cdHours = document.getElementById('cd-hours');
+    var cdMins = document.getElementById('cd-mins');
+    var cdSecs = document.getElementById('cd-secs');
+    var targetTime = new Date(2026, 9, 3, 17, 0, 0).getTime();
+
+    function pad(n){
+      n = Math.max(0, Math.floor(n));
+      return n < 10 ? '0' + n : String(n);
+    }
+
+    function updateCountdown(){
+      var diff = targetTime - Date.now();
+      if (diff <= 0){
+        cdDays.textContent = '0';
+        cdHours.textContent = '00';
+        cdMins.textContent = '00';
+        cdSecs.textContent = '00';
+        return;
+      }
+      var totalSeconds = Math.floor(diff / 1000);
+      var days = Math.floor(totalSeconds / 86400);
+      var hours = Math.floor((totalSeconds % 86400) / 3600);
+      var mins = Math.floor((totalSeconds % 3600) / 60);
+      var secs = totalSeconds % 60;
+      cdDays.textContent = days;
+      cdHours.textContent = pad(hours);
+      cdMins.textContent = pad(mins);
+      cdSecs.textContent = pad(secs);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // add-to-calendar (.ics via blob download)
+    var calendarBtn = document.getElementById('calendarBtn');
+    if (calendarBtn){
+      calendarBtn.addEventListener('click', function(e){
+        e.preventDefault();
+        var ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'BEGIN:VEVENT',
+          'SUMMARY:Anels 18. Geburtstag',
+          'LOCATION:Arena Eventraum\\, Schillbrugg\\, Baar',
+          'DESCRIPTION:Feier zu Anels 18. Geburtstag',
+          'DTSTART:20261003T150000Z',
+          'DTEND:20261003T220000Z',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        var blob = new Blob([ics], { type: 'text/calendar' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'anel-18-geburtstag.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
